@@ -59,16 +59,16 @@ def V(b,w,k,s):
  return v if s==0 else -v
 class X(Exception):pass
 class R:
- def __init__(s,B):s.B=B;s.N=0;s.t={};s.K=[None]*32
+ def __init__(s,B):s.B=B;s.N=0;s.t={};s.K=[None]*32;s.H=[{},{}]
  def O(s,m,t,S_,p,k):
-  K=s.K[p];o=[]
+  K=s.K[p];H=s.H[S_];o=[]
   for v in m:
    if v==t:z=1000000
    elif v[2]:z=10000+v[2].bit_count()*100
    elif v==K:z=5000
-   else:z=0
+   else:z=H.get(v[0]*64+v[1],0)
    o.append((-z,v))
-  o.sort(key=lambda x:x[0]);return[v for _,v in o]
+  o.sort();return[v for _,v in o]
  def q(s,b,w,k,S_,a,B,q):
   s.N+=1
   if s.N>s.B:raise X
@@ -92,11 +92,11 @@ class R:
    _,f,r,T_=t
    if f==0:return r
    if f==1 and r>a:a=r
-   elif f==2 and r<B:B=r
+   elif f==-1 and r<B:B=r
    if a>=B:return r
   m=M(b,w,k,S_)
   if not m:return -E+p
-  m=s.O(m,T_,S_,p,k);A_=a;B_= -E;W=m[0]
+  m=s.O(m,T_,S_,p,k);A_=a;B_=-E;W=m[0];h=s.H[S_]
   for i,v in enumerate(m):
    x,y,n=Y(b,w,k,S_,v)
    if i==0:r=-s.n(x,y,n,1-S_,d-1,-B,-a,p+1)
@@ -106,15 +106,16 @@ class R:
    if r>B_:B_=r;W=v
    if r>a:a=r
    if a>=B:
-    if not v[2]:s.K[p]=v
+    if not v[2]:
+     s.K[p]=v;q=v[0]*64+v[1];h[q]=h.get(q,0)+d*d
     break
-  if len(s.t)>60000:s.t.clear()
-  s.t[y]=(d,1 if B_>=B else 2 if B_<=A_ else 0,B_,W)
+  if len(s.t)>2e5:s.t.clear()
+  s.t[y]=(d,(B_>=B)-(B_<=A_),B_,W)
   return B_
  def r(s,b,w,k,S_):
   m=M(b,w,k,S_)
   if len(m)==1:return m[0]
-  z=m[0];D_=0
+  z=m[0]
   for d in range(2,15,2):
    s.N=0;a=-E;B=E;C_=z;E_=-E
    try:
@@ -127,15 +128,14 @@ class R:
       if a<r<B:r=-s.n(x,y,n,1-S_,d-1,-B,-a,1)
      if r>E_:E_=r;C_=v
      if r>a:a=r
-    z=C_;D_=d
+    z=C_
    except X:break
   return z
 def o(p,y):
- q=u.Request(U+p,data=j.dumps(y).encode(),headers={"content-type":"application/json"})
  try:
-  with u.urlopen(q) as r:return j.load(r)
- except e.HTTPError as x:exit(f"{p}: HTTP {x.code}")
-R_=R(10000)
+  with u.urlopen(U+p,j.dumps(y).encode())as r:return j.load(r)
+ except Exception:exit(p)
+R_=R(20000)
 while 1:
  g=o("/game",{})
  if g["status"]=="done":break
