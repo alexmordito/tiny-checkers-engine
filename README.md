@@ -1,7 +1,8 @@
 # Tiny checkers engine
 
-[![make.fun](https://make.fun/badge/bounty/tiny-checkers-01-run-20261201)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
-[![make.fun](https://make.fun/badge/owner/alexmordito)](https://make.fun/u/alexmordito)
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/alexmordito/tiny-checkers-engine/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/alexmordito/tiny-checkers-engine/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![make.fun](https://make.fun/badge/referral/03t0t5dg)](https://make.fun/r/03t0t5dg)
 
 A strong English draughts engine in one 4 KB Python file: 64-bit
