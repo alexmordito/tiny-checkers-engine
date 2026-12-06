@@ -2,12 +2,11 @@ import json as j,os,urllib.request as u
 U=os.environ.get("MAKEFUN_ENV_URL")
 E=100000
 A=[8,4,8,14,22,32,44,0]
-C=[12-abs(2*f-7)-abs(2*r-7)for r in range(8)for f in range(8)]
+C=[0]*64
 I={1<<i:i for i in range(64)}
 D_=((1,1),(1,-1),(-1,1),(-1,-1))
 J=[[(1<<((r+d)*8+f+g),1<<((r+2*d)*8+f+2*g),(r+2*d)*8+f+2*g,d)for d,g in D_ if 0<=r+2*d<8 and 0<=f+2*g<8]for r in range(8)for f in range(8)]
 S=[[(1<<((r+d)*8+f+g),(r+d)*8+f+g,d)for d,g in D_ if 0<=r+d<8 and 0<=f+g<8]for r in range(8)for f in range(8)]
-def N(q):return "abcdefgh"[q&7]+str((q>>3)+1)
 def W(s,t,g):return(not g)and((s==0 and t>=56)or(s==1 and t<8))
 def P(p):
  q=p.split();s=q[0];b=w=k=0
@@ -101,7 +100,10 @@ class R:
    x,y,n=Y(b,w,k,S_,v)
    if i==0:r=-s.n(x,y,n,1-S_,d-1,-B,-a,p+1)
    else:
-    r=-s.n(x,y,n,1-S_,d-1,-a-1,-a,p+1)
+    L=0
+    if not v[2]and d>=3 and i>=3:L=1+(1 if i>=6 and d>=5 else 0)
+    r=-s.n(x,y,n,1-S_,d-1-L,-a-1,-a,p+1)
+    if L and r>a:r=-s.n(x,y,n,1-S_,d-1,-a-1,-a,p+1)
     if a<r<B:r=-s.n(x,y,n,1-S_,d-1,-B,-a,p+1)
    if r>B_:B_=r;W=v
    if r>a:a=r
@@ -140,7 +142,7 @@ while 1:
  g=o("/game",{})
  if g["status"]=="done":break
  while g["status"]=="your_move":
-  b,w,k,S_=P(g["position"]);m="".join(N(q)for q in R_.r(b,w,k,S_)[3])
+  b,w,k,S_=P(g["position"]);m="".join("abcdefgh"[q&7]+str((q>>3)+1)for q in R_.r(b,w,k,S_)[3])
   if m not in g["legal_moves"]:m=g["legal_moves"][0]
   g=o("/move",{"game":g["game"],"move":m})
 
